@@ -17,17 +17,19 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Outfit', 'sans-serif'], // Troquei para a Outfit, uma fonte mais moderna e limpa
+                        sans: ['Outfit', 'sans-serif'],
                     },
                     colors: {
-                        'brand-blue': '#0a192f', // Um azul marinho mais profundo e sofisticado
+                        'brand-blue': '#0a192f',
                         'brand-light-blue': '#00A9FF',
-                        'brand-yellow': '#FFD700', // Um tom de ouro/amarelo mais premium
+                        'brand-yellow': '#FFD700',
                         'brand-dark': '#020c1b',
+                        'urgency-red': '#ef4444',
                     },
                     boxShadow: {
                         'glow': '0 0 20px rgba(0, 169, 255, 0.5)',
                         'premium': '0 10px 30px -10px rgba(0, 43, 91, 0.3)',
+                        'urgency': '0 0 25px rgba(239, 68, 68, 0.4)',
                     }
                 }
             }
@@ -37,14 +39,12 @@
         html { scroll-behavior: smooth; }
         
         .hero-bg {
-            /* Adicionado um gradiente mais escuro na base para destacar o texto */
             background-image: linear-gradient(to bottom, rgba(10, 25, 47, 0.6), rgba(10, 25, 47, 0.95)), url('assets/emjogo1.jpeg');
             background-size: cover;
             background-position: center;
-            background-attachment: fixed; /* Efeito Parallax suave */
+            background-attachment: fixed;
         }
 
-        /* Efeito de vidro na nav */
         .glass-nav {
             background: rgba(10, 25, 47, 0.85);
             backdrop-filter: blur(10px);
@@ -175,11 +175,11 @@
     </section>
 
     <section id="modalidades" class="py-24 bg-gray-50">
-        <div class="container mx-auto px-6 text-center max-w-6xl">
+        <div class="container mx-auto px-6 text-center max-w-7xl">
             <h4 class="text-brand-light-blue font-bold tracking-wider uppercase text-sm mb-2" data-aos="fade-up">Aulas prontas para sua rotina</h4>
             <h2 class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-16" data-aos="fade-up" data-aos-delay="100">Escolha o Polo Ideal</h2>
             
-            <div class="grid md:grid-cols-2 gap-8 text-left">
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8 text-left">
                 
                 <div class="bg-white p-8 rounded-3xl shadow-premium border border-gray-100 hover:shadow-2xl transition duration-300 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200">
                     <div class="absolute top-0 right-0 w-32 h-32 bg-brand-light-blue opacity-5 rounded-bl-full z-0"></div>
@@ -243,6 +243,45 @@
                     </div>
                 </div>
 
+                <div class="bg-white p-8 rounded-3xl shadow-premium border border-gray-100 hover:shadow-2xl transition duration-300 relative overflow-hidden" data-aos="fade-up" data-aos-delay="400">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-yellow opacity-10 rounded-bl-full z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-brand-yellow text-brand-dark rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-yellow-500/30">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-blue">Futsal</h3>
+                                <p class="text-[#b89b00] font-semibold text-sm drop-shadow-sm"><i class="fa-solid fa-location-dot mr-1"></i> Piratininga</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 rounded-2xl mb-4 border border-gray-100">
+                            <h4 class="font-bold text-brand-blue mb-3 text-sm uppercase tracking-wide flex items-center gap-2"><i class="fa-solid fa-calendar-days text-gray-400"></i> Horários da Semana</h4>
+                            <ul class="space-y-3 text-gray-600 text-sm">
+                                <li class="flex flex-col border-b border-gray-200 pb-2">
+                                    <span class="font-bold text-brand-blue">4 a 6 anos:</span> 
+                                    <span class="text-xs mt-1">Qua (17h30-19h) e Sáb (9h30-11h)</span>
+                                </li>
+                                <li class="flex flex-col border-b border-gray-200 pb-2 pt-1">
+                                    <span class="font-bold text-brand-blue">7 a 10 anos:</span> 
+                                    <span class="text-xs mt-1">Seg e Qui (17h30-19h) e Sáb (9h30-11h)</span>
+                                </li>
+                                <li class="flex flex-col pt-1">
+                                    <span class="font-bold text-brand-blue">11 a 14 anos:</span> 
+                                    <span class="text-xs mt-1">Ter e Sex (17h30-19h) e Sáb (9h30-11h)</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <div class="mt-4 bg-yellow-50 p-3 rounded-xl border border-yellow-200 text-center">
+                            <p class="text-xs text-[#8c7600] font-semibold">
+                                <i class="fa-solid fa-circle-info mr-1"></i> Preços exclusivos neste polo. Consulte a seção de Planos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -252,21 +291,37 @@
         
         <div class="container mx-auto px-6 text-center relative z-10">
             <h4 class="text-brand-yellow font-bold tracking-wider uppercase text-sm mb-2" data-aos="fade-up">Investimento</h4>
-            <h2 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up" data-aos-delay="100">Planos de Desenvolvimento</h2>
-            <p class="mb-16 text-lg font-light text-gray-300 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">Preços transparentes. Escolha o ciclo ideal para o aprendizado e evolução do seu filho.</p>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-8" data-aos="fade-up" data-aos-delay="100">Planos de Desenvolvimento</h2>
+            
+            <div data-aos="zoom-in" data-aos-delay="200" class="max-w-2xl mx-auto mb-10">
+                <div class="bg-urgency-red text-white py-4 px-6 rounded-2xl flex flex-col sm:flex-row items-center justify-center gap-4 shadow-urgency border border-red-400">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-stopwatch text-3xl animate-pulse text-yellow-300"></i>
+                        <span class="font-bold text-lg md:text-xl text-left leading-tight">Condição Especial de Matrícula <br> <span class="text-sm font-normal text-red-100">Oferta reservada apenas por:</span></span>
+                    </div>
+                    <div id="countdown" class="text-4xl font-extrabold font-mono tracking-widest bg-black/20 py-2 px-4 rounded-lg min-w-[120px]">
+                        15:00
+                    </div>
+                </div>
+            </div>
 
-            <div class="grid lg:grid-cols-3 gap-8 lg:gap-6 max-w-6xl mx-auto mb-16 items-center">
+            <div class="grid lg:grid-cols-3 gap-8 lg:gap-6 max-w-6xl mx-auto mb-6 items-center">
                 
                 <div class="bg-[#112240] rounded-3xl p-8 border border-white/10 flex flex-col h-full" data-aos="fade-up" data-aos-delay="300">
                     <h3 class="text-xl font-bold text-gray-300 mb-2 uppercase tracking-wide">Trimestral</h3>
                     <p class="text-sm text-gray-400 mb-6">Ideal para conhecer o método.</p>
-                    <div class="text-4xl font-extrabold text-white mb-6">R$ 229,90<span class="text-base text-gray-500 font-normal">/mês</span></div>
+                    
+                    <div class="mb-6">
+                        <p class="text-sm text-red-400 line-through font-semibold">De R$ 269,90</p>
+                        <div class="text-4xl font-extrabold text-white">R$ 229,90<span class="text-base text-gray-500 font-normal">/mês*</span></div>
+                    </div>
+                    
                     <ul class="text-left space-y-4 mb-8 text-sm font-medium text-gray-300 flex-grow">
                         <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Acesso completo aos treinos</li>
                         <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Avaliação técnica e pedagógica</li>
                     </ul>
                     <button onclick="enviarWhatsApp('Trimestral')" class="w-full bg-transparent border-2 border-brand-light-blue text-brand-light-blue py-3.5 rounded-xl font-bold hover:bg-brand-light-blue hover:text-white transition duration-300">
-                        Escolher Trimestral
+                        Garantir Desconto
                     </button>
                 </div>
 
@@ -276,14 +331,19 @@
                         
                         <h3 class="text-2xl font-bold text-brand-yellow mb-2 uppercase tracking-wide">Semestral</h3>
                         <p class="text-sm text-gray-300 mb-6">O melhor custo-benefício.</p>
-                        <div class="text-5xl font-extrabold text-white mb-6">R$ 209,90<span class="text-base text-gray-400 font-normal">/mês</span></div>
+                        
+                        <div class="mb-6">
+                            <p class="text-base text-red-400 line-through font-bold">De R$ 259,90</p>
+                            <div class="text-5xl font-extrabold text-white">R$ 209,90<span class="text-base text-gray-400 font-normal">/mês*</span></div>
+                        </div>
+
                         <ul class="text-left space-y-4 mb-8 text-sm font-medium text-gray-200 flex-grow">
                             <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-yellow mt-1"></i> Acesso completo aos treinos</li>
                             <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-yellow mt-1"></i> Avaliação técnica e pedagógica</li>
                             <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-yellow mt-1"></i> Desconto especial na mensalidade</li>
                         </ul>
                         <button onclick="enviarWhatsApp('Semestral')" class="w-full bg-brand-yellow text-brand-dark py-4 rounded-xl font-extrabold text-lg hover:bg-yellow-400 transition shadow-[0_4px_14px_0_rgba(255,215,0,0.39)] transform hover:-translate-y-1">
-                            Garantir Vaga Semestral
+                            Garantir Vaga e Desconto
                         </button>
                     </div>
                 </div>
@@ -291,27 +351,39 @@
                 <div class="bg-[#112240] rounded-3xl p-8 border border-white/10 flex flex-col h-full" data-aos="fade-up" data-aos-delay="500">
                     <h3 class="text-xl font-bold text-gray-300 mb-2 uppercase tracking-wide">Anual</h3>
                     <p class="text-sm text-gray-400 mb-6">Evolução garantida a longo prazo.</p>
-                    <div class="text-4xl font-extrabold text-white mb-6">R$ 174,90<span class="text-base text-gray-500 font-normal">/mês</span></div>
+                    
+                    <div class="mb-6">
+                        <p class="text-sm text-red-400 line-through font-semibold">De R$ 219,90</p>
+                        <div class="text-4xl font-extrabold text-white">R$ 174,90<span class="text-base text-gray-500 font-normal">/mês*</span></div>
+                    </div>
+
                     <ul class="text-left space-y-4 mb-8 text-sm font-medium text-gray-300 flex-grow">
                         <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Acesso completo aos treinos</li>
                         <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Avaliação técnica e pedagógica</li>
                         <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Maior economia anual</li>
                     </ul>
                     <button onclick="enviarWhatsApp('Anual')" class="w-full bg-transparent border-2 border-brand-light-blue text-brand-light-blue py-3.5 rounded-xl font-bold hover:bg-brand-light-blue hover:text-white transition duration-300">
-                        Escolher Anual
+                        Garantir Desconto
                     </button>
                 </div>
             </div>
 
-            <div class="bg-gradient-to-r from-gray-900 to-brand-blue p-8 rounded-3xl max-w-4xl mx-auto border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between text-left gap-8" data-aos="fade-up">
+            <div class="text-center mt-4 mb-12" data-aos="fade-up" data-aos-delay="600">
+                <p class="text-sm md:text-base text-gray-300 bg-white/5 inline-block py-3 px-6 rounded-full border border-white/10 shadow-lg backdrop-blur-sm">
+                    <i class="fa-solid fa-circle-info text-brand-yellow mr-2"></i> *Valores baseados nos polos Bancários/Engenheiros. <br class="md:hidden"> 
+                    <strong class="text-white ml-1">Polo Piratininga:</strong> Trimestral (De <span class="line-through text-red-400">R$279</span> por R$ 239,90) | Semestral (R$ 209,90) | Anual (R$ 179,90).
+                </p>
+            </div>
+
+            <div class="bg-gradient-to-r from-gray-900 to-brand-blue p-8 rounded-3xl max-w-4xl mx-auto border border-brand-light-blue/30 shadow-[0_0_30px_rgba(0,169,255,0.2)] flex flex-col md:flex-row items-center justify-between text-left gap-8" data-aos="fade-up">
                 <div class="w-full md:w-2/3">
                     <h4 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
                         <i class="fa-solid fa-id-card-clip text-brand-yellow"></i> Informações de Matrícula
                     </h4>
                     <div class="space-y-4 bg-white/5 p-5 rounded-xl border border-white/5">
                         <p class="text-sm text-gray-200">
-                            <span class="font-bold text-brand-light-blue">Taxa de Matrícula:</span> R$ 99,90 <br>
-                            <span class="text-xs text-gray-400 block mt-1">Regra: No 1º mês paga-se a Matrícula + a Mensalidade do plano escolhido.</span>
+                            <span class="font-bold text-brand-light-blue text-lg">Taxa de Matrícula:</span> <span class="text-red-400 line-through text-sm ml-2">De R$119,90</span> <span class="text-brand-yellow font-bold text-xl">por R$ 99,90</span> <br>
+                            <span class="text-xs text-gray-400 block mt-1">Regra: No 1º mês paga-se a Matrícula promocional + a Mensalidade do plano escolhido.</span>
                         </p>
                         <hr class="border-white/10">
                         <p class="text-sm text-gray-200">
@@ -321,9 +393,9 @@
                     </div>
                 </div>
                 <div class="w-full md:w-1/3 text-center">
-                    <button onclick="enviarWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-2xl shadow-[0_4px_20px_0_rgba(34,197,94,0.4)] transition transform hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
+                    <button onclick="enviarWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-2xl shadow-[0_4px_20px_0_rgba(34,197,94,0.4)] transition transform hover:-translate-y-1 flex flex-col items-center justify-center gap-2 border-2 border-transparent hover:border-green-300">
                         <i class="fa-brands fa-whatsapp text-3xl"></i> 
-                        <span>Tirar Dúvidas <br> <span class="text-sm font-normal">no WhatsApp</span></span>
+                        <span>Aproveitar Condição <br> <span class="text-sm font-normal">Chamar no WhatsApp</span></span>
                     </button>
                 </div>
             </div>
@@ -390,26 +462,52 @@
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
     <script>
-        // Inicializa a biblioteca de animações
         AOS.init({
-            once: true, // A animação ocorre apenas uma vez ao rolar
-            offset: 50, // Inicia a animação um pouco antes do elemento aparecer
+            once: true,
+            offset: 50,
         });
 
-        // Lógica do WhatsApp
+        // Lógica do WhatsApp com a estratégia de "Condição Especial"
         function enviarWhatsApp(planoSelecionado) {
             const numero = "5567991103600";
             let mensagem = "";
 
             if (planoSelecionado) {
-                mensagem = `Olá, vim pelo site e tenho interesse no plano ${planoSelecionado}!`;
+                mensagem = `Olá, vim pelo site e quero garantir a condição especial com desconto no plano ${planoSelecionado}!`;
             } else {
-                mensagem = "Olá, vim pelo site e gostaria de saber mais sobre a matrícula na escolinha!";
+                mensagem = "Olá, vim pelo site e gostaria de aproveitar o desconto na taxa de matrícula da escolinha!";
             }
 
             const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
             window.open(url, '_blank');
         }
+
+        // --- LÓGICA DO CRONÔMETRO ---
+        function startTimer(duration, display) {
+            let timer = duration, minutes, seconds;
+            let interval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                display.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(interval);
+                    display.textContent = "00:00";
+                    // Opção: Pode mudar o texto para algo como "Últimos Vagas" quando zerar
+                }
+            }, 1000);
+        }
+
+        window.onload = function () {
+            // Tempo em segundos (15 minutos = 900 segundos)
+            let fifteenMinutes = 60 * 15,
+                display = document.querySelector('#countdown');
+            startTimer(fifteenMinutes, display);
+        };
     </script>
 </body>
 </html>
