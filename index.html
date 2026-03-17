@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escolinha Mais Que a Bola | Formando Craques e Cidadãos</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'], // Troquei para a Outfit, uma fonte mais moderna e limpa
+                    },
+                    colors: {
+                        'brand-blue': '#0a192f', // Um azul marinho mais profundo e sofisticado
+                        'brand-light-blue': '#00A9FF',
+                        'brand-yellow': '#FFD700', // Um tom de ouro/amarelo mais premium
+                        'brand-dark': '#020c1b',
+                    },
+                    boxShadow: {
+                        'glow': '0 0 20px rgba(0, 169, 255, 0.5)',
+                        'premium': '0 10px 30px -10px rgba(0, 43, 91, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        
+        .hero-bg {
+            /* Adicionado um gradiente mais escuro na base para destacar o texto */
+            background-image: linear-gradient(to bottom, rgba(10, 25, 47, 0.6), rgba(10, 25, 47, 0.95)), url('assets/emjogo1.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efeito Parallax suave */
+        }
+
+        /* Efeito de vidro na nav */
+        .glass-nav {
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans antialiased overflow-x-hidden">
+
+    <nav class="glass-nav text-white fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <div class="text-xl md:text-2xl font-extrabold tracking-tight flex items-center gap-3 cursor-pointer">
+                <img src="assets/logo.png" alt="Logo Mais Que a Bola" class="h-10 md:h-12 w-auto drop-shadow-lg transition transform hover:scale-105">
+            </div>
+            <div class="hidden lg:flex gap-8 font-semibold text-sm tracking-wide">
+                <a href="#sobre" class="hover:text-brand-yellow transition duration-300">Nossa Metodologia</a>
+                <a href="#modalidades" class="hover:text-brand-yellow transition duration-300">Polos e Horários</a>
+                <a href="#planos" class="hover:text-brand-yellow transition duration-300">Planos</a>
+            </div>
+            <button onclick="enviarWhatsApp()" class="hidden md:block bg-brand-yellow text-brand-dark px-7 py-2.5 rounded-full font-bold hover:bg-yellow-400 transition transform hover:-translate-y-1 shadow-[0_4px_14px_0_rgba(255,215,0,0.39)]">
+                Fale Conosco
+            </button>
+            <button class="lg:hidden text-2xl text-brand-yellow">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <section class="hero-bg min-h-screen flex items-center justify-center text-center text-white pt-24 pb-12 px-4 relative">
+        <div class="container mx-auto max-w-4xl" data-aos="fade-up" data-aos-duration="1000">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-brand-yellow text-sm font-semibold mb-6 backdrop-blur-sm uppercase tracking-widest">
+                Matrículas Abertas 2026
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-7xl font-extrabold mb-6 leading-tight drop-shadow-2xl">
+                O futuro do seu filho <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow to-yellow-200">começa em campo.</span>
+            </h1>
+            <p class="text-lg md:text-xl md:text-2xl mb-10 font-light text-gray-200 max-w-2xl mx-auto drop-shadow-md leading-relaxed">
+                Muito mais do que futebol. Desenvolvemos disciplina, respeito e habilidades sociais em um ambiente seguro e acolhedor.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="enviarWhatsApp()" class="w-full sm:w-auto bg-green-500 text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-green-600 transition shadow-[0_4px_20px_0_rgba(34,197,94,0.4)] flex items-center justify-center gap-2 transform hover:-translate-y-1">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i> Falar com a Equipe
+                </button>
+                <a href="#modalidades" class="w-full sm:w-auto bg-white/10 hover:bg-white/20 border border-white/30 text-white px-8 py-4 rounded-full font-bold text-lg transition backdrop-blur-sm flex items-center justify-center">
+                    Ver Horários
+                </a>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-0 w-full overflow-hidden leading-[0]">
+            <svg class="relative block w-[calc(100%+1.3px)] h-[50px] md:h-[80px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M985.66,92.83C906.67,72,823.78,31,743.84,14.19c-82.26-17.34-168.06-16.33-250.45.39-57.84,11.73-114,31.07-172,41.86A600.21,600.21,0,0,1,0,27.35V120H1200V95.8C1132.19,118.92,1055.71,111.31,985.66,92.83Z" fill="#ffffff"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section class="bg-white py-8 border-b border-gray-100">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center divide-x divide-gray-200">
+                <div data-aos="fade-up" data-aos-delay="100">
+                    <p class="text-3xl md:text-4xl font-extrabold text-brand-blue">3</p>
+                    <p class="text-xs md:text-sm text-gray-500 font-semibold uppercase mt-1">Anos de História</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200">
+                    <p class="text-3xl md:text-4xl font-extrabold text-brand-blue">+80</p>
+                    <p class="text-xs md:text-sm text-gray-500 font-semibold uppercase mt-1">Alunos</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="300">
+                    <p class="text-3xl md:text-4xl font-extrabold text-brand-blue">100%</p>
+                    <p class="text-xs md:text-sm text-gray-500 font-semibold uppercase mt-1">Foco no Aprendizado</p>
+                </div>
+                <div data-aos="fade-up" data-aos-delay="400">
+                    <p class="text-3xl md:text-4xl font-extrabold text-brand-blue">3</p>
+                    <p class="text-xs md:text-sm text-gray-500 font-semibold uppercase mt-1">Polos de Treino</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="py-24 bg-white overflow-hidden">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row items-center gap-16">
+            <div class="md:w-1/2" data-aos="fade-right">
+                <div class="relative">
+                    <div class="absolute inset-0 bg-brand-light-blue rounded-2xl transform translate-x-4 translate-y-4 opacity-20"></div>
+                    <img src="assets/emjogo2.jpeg" alt="Metodologia Mais Que a Bola" class="relative rounded-2xl shadow-premium object-cover h-[400px] w-full z-10">
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-xl shadow-xl z-20 flex items-center gap-4">
+                        <div class="bg-brand-yellow text-brand-dark p-3 rounded-full">
+                            <i class="fa-solid fa-star text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500 font-semibold">Avaliação</p>
+                            <p class="font-bold text-brand-blue">Metodologia Premium</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:w-1/2" data-aos="fade-left">
+                <h4 class="text-brand-light-blue font-bold tracking-wider uppercase text-sm mb-2">Quem Somos</h4>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-6 leading-tight">A melhor escolha para o desenvolvimento do seu filho.</h2>
+                <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                    A <strong>Mais Que a Bola</strong> vai além das quatro linhas. Utilizamos o esporte como ferramenta principal para o desenvolvimento motor, cognitivo e social. Nossos treinos preparam para o jogo e para a vida.
+                </p>
+                
+                <div class="space-y-6">
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-brand-light-blue text-xl shadow-sm">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-blue text-lg">Profissionais Qualificados</h4>
+                            <p class="text-gray-500 text-sm mt-1">Professores capacitados que entendem de futebol e de pedagogia esportiva.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="flex-shrink-0 w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-brand-light-blue text-xl shadow-sm">
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-blue text-lg">Ambiente Seguro e Familiar</h4>
+                            <p class="text-gray-500 text-sm mt-1">Estrutura completa e segura para que os pais fiquem tranquilos enquanto os filhos se divertem.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="modalidades" class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6 text-center max-w-6xl">
+            <h4 class="text-brand-light-blue font-bold tracking-wider uppercase text-sm mb-2" data-aos="fade-up">Aulas prontas para sua rotina</h4>
+            <h2 class="text-4xl md:text-5xl font-extrabold text-brand-blue mb-16" data-aos="fade-up" data-aos-delay="100">Escolha o Polo Ideal</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 text-left">
+                
+                <div class="bg-white p-8 rounded-3xl shadow-premium border border-gray-100 hover:shadow-2xl transition duration-300 relative overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-brand-light-blue opacity-5 rounded-bl-full z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-brand-light-blue text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-blue">Futsal</h3>
+                                <p class="text-brand-light-blue font-semibold text-sm"><i class="fa-solid fa-location-dot mr-1"></i> Sindicato dos Bancários</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gray-50 p-5 rounded-2xl mb-4 border border-gray-100">
+                            <h4 class="font-bold text-brand-blue mb-3 text-sm uppercase tracking-wide flex items-center gap-2"><i class="fa-regular fa-clock text-gray-400"></i> Matutino</h4>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span><strong>4 a 8 anos:</strong></span> <span>Ter e Qui | 08h-09h</span></li>
+                                <li class="flex justify-between pt-1"><span><strong>9 a 13 anos:</strong></span> <span>Ter e Qui | 09h-10h</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                            <h4 class="font-bold text-brand-blue mb-3 text-sm uppercase tracking-wide flex items-center gap-2"><i class="fa-solid fa-moon text-gray-400"></i> Vespertino/Noturno</h4>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span><strong>4 a 6 anos:</strong></span> <span>Qua e Sex | 17h30-18h20</span></li>
+                                <li class="flex justify-between border-b border-gray-200 py-2"><span><strong>7 a 10 anos:</strong></span> <span>Ter e Qui | 17h30-18h45</span></li>
+                                <li class="flex justify-between pt-2"><span><strong>11 a 14 anos:</strong></span> <span>Ter e Qui | 18h30-19h30</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-premium border border-gray-100 hover:shadow-2xl transition duration-300 relative overflow-hidden" data-aos="fade-up" data-aos-delay="300">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-green-500 opacity-5 rounded-bl-full z-0"></div>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 bg-green-500 text-white rounded-2xl flex items-center justify-center text-2xl shadow-lg shadow-green-500/30">
+                                <i class="fa-regular fa-futbol"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-2xl font-bold text-brand-blue">Futebol de Campo</h3>
+                                <p class="text-green-600 font-semibold text-sm"><i class="fa-solid fa-location-dot mr-1"></i> Associação dos Eng.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 rounded-2xl mb-4 border border-gray-100">
+                            <h4 class="font-bold text-brand-blue mb-3 text-sm uppercase tracking-wide flex items-center gap-2"><i class="fa-solid fa-child-reaching text-gray-400"></i> Escolinha</h4>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li class="flex justify-between"><span><strong>5 a 13 anos:</strong></span> <span>Ter e Qui | 17h30-19h</span></li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100">
+                            <h4 class="font-bold text-brand-blue mb-3 text-sm uppercase tracking-wide flex items-center gap-2"><i class="fa-solid fa-trophy text-gray-400"></i> Equipes de Competição</h4>
+                            <ul class="space-y-2 text-gray-600 text-sm">
+                                <li class="flex justify-between border-b border-gray-200 pb-2"><span><strong>SUB 7/9:</strong></span> <span>Ter e Qui | 18h45-20h</span></li>
+                                <li class="flex justify-between pt-2"><span><strong>SUB 11/14:</strong></span> <span>Ter e Qui | 19h45-21h</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="planos" class="py-24 bg-brand-blue text-white relative">
+        <div class="absolute inset-0 opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmYiLz48L3N2Zz4=')]"></div>
+        
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <h4 class="text-brand-yellow font-bold tracking-wider uppercase text-sm mb-2" data-aos="fade-up">Investimento</h4>
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-4" data-aos="fade-up" data-aos-delay="100">Planos de Desenvolvimento</h2>
+            <p class="mb-16 text-lg font-light text-gray-300 max-w-2xl mx-auto" data-aos="fade-up" data-aos-delay="200">Preços transparentes. Escolha o ciclo ideal para o aprendizado e evolução do seu filho.</p>
+
+            <div class="grid lg:grid-cols-3 gap-8 lg:gap-6 max-w-6xl mx-auto mb-16 items-center">
+                
+                <div class="bg-[#112240] rounded-3xl p-8 border border-white/10 flex flex-col h-full" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-xl font-bold text-gray-300 mb-2 uppercase tracking-wide">Trimestral</h3>
+                    <p class="text-sm text-gray-400 mb-6">Ideal para conhecer o método.</p>
+                    <div class="text-4xl font-extrabold text-white mb-6">R$ 229,90<span class="text-base text-gray-500 font-normal">/mês</span></div>
+                    <ul class="text-left space-y-4 mb-8 text-sm font-medium text-gray-300 flex-grow">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Acesso completo aos treinos</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Avaliação técnica e pedagógica</li>
+                    </ul>
+                    <button onclick="enviarWhatsApp('Trimestral')" class="w-full bg-transparent border-2 border-brand-light-blue text-brand-light-blue py-3.5 rounded-xl font-bold hover:bg-brand-light-blue hover:text-white transition duration-300">
+                        Escolher Trimestral
+                    </button>
+                </div>
+
+                <div class="bg-gradient-to-b from-brand-light-blue to-blue-600 rounded-3xl p-1 shadow-glow transform lg:scale-105 z-20" data-aos="fade-up" data-aos-delay="400">
+                    <div class="bg-brand-dark rounded-[23px] p-8 h-full flex flex-col relative overflow-hidden">
+                        <div class="absolute top-5 right-[-35px] bg-brand-yellow text-brand-dark font-bold text-xs py-1 px-10 rotate-45">MAIS ESCOLHIDO</div>
+                        
+                        <h3 class="text-2xl font-bold text-brand-yellow mb-2 uppercase tracking-wide">Semestral</h3>
+                        <p class="text-sm text-gray-300 mb-6">O melhor custo-benefício.</p>
+                        <div class="text-5xl font-extrabold text-white mb-6">R$ 209,90<span class="text-base text-gray-400 font-normal">/mês</span></div>
+                        <ul class="text-left space-y-4 mb-8 text-sm font-medium text-gray-200 flex-grow">
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-yellow mt-1"></i> Acesso completo aos treinos</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-yellow mt-1"></i> Avaliação técnica e pedagógica</li>
+                            <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-yellow mt-1"></i> Desconto especial na mensalidade</li>
+                        </ul>
+                        <button onclick="enviarWhatsApp('Semestral')" class="w-full bg-brand-yellow text-brand-dark py-4 rounded-xl font-extrabold text-lg hover:bg-yellow-400 transition shadow-[0_4px_14px_0_rgba(255,215,0,0.39)] transform hover:-translate-y-1">
+                            Garantir Vaga Semestral
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-[#112240] rounded-3xl p-8 border border-white/10 flex flex-col h-full" data-aos="fade-up" data-aos-delay="500">
+                    <h3 class="text-xl font-bold text-gray-300 mb-2 uppercase tracking-wide">Anual</h3>
+                    <p class="text-sm text-gray-400 mb-6">Evolução garantida a longo prazo.</p>
+                    <div class="text-4xl font-extrabold text-white mb-6">R$ 174,90<span class="text-base text-gray-500 font-normal">/mês</span></div>
+                    <ul class="text-left space-y-4 mb-8 text-sm font-medium text-gray-300 flex-grow">
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Acesso completo aos treinos</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Avaliação técnica e pedagógica</li>
+                        <li class="flex items-start gap-3"><i class="fa-solid fa-check text-brand-light-blue mt-1"></i> Maior economia anual</li>
+                    </ul>
+                    <button onclick="enviarWhatsApp('Anual')" class="w-full bg-transparent border-2 border-brand-light-blue text-brand-light-blue py-3.5 rounded-xl font-bold hover:bg-brand-light-blue hover:text-white transition duration-300">
+                        Escolher Anual
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-r from-gray-900 to-brand-blue p-8 rounded-3xl max-w-4xl mx-auto border border-white/10 shadow-2xl flex flex-col md:flex-row items-center justify-between text-left gap-8" data-aos="fade-up">
+                <div class="w-full md:w-2/3">
+                    <h4 class="text-2xl font-bold text-white mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-id-card-clip text-brand-yellow"></i> Informações de Matrícula
+                    </h4>
+                    <div class="space-y-4 bg-white/5 p-5 rounded-xl border border-white/5">
+                        <p class="text-sm text-gray-200">
+                            <span class="font-bold text-brand-light-blue">Taxa de Matrícula:</span> R$ 99,90 <br>
+                            <span class="text-xs text-gray-400 block mt-1">Regra: No 1º mês paga-se a Matrícula + a Mensalidade do plano escolhido.</span>
+                        </p>
+                        <hr class="border-white/10">
+                        <p class="text-sm text-gray-200">
+                            <span class="font-bold text-brand-light-blue">Uniforme Completo (Treino):</span> R$ 170,00 <br>
+                            <span class="text-xs text-gray-400 block mt-1">Inclui: Camisa, Shorts e Meião. Facilidade: Parcelamos em até 3x no cartão.</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="w-full md:w-1/3 text-center">
+                    <button onclick="enviarWhatsApp()" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 px-6 rounded-2xl shadow-[0_4px_20px_0_rgba(34,197,94,0.4)] transition transform hover:-translate-y-1 flex flex-col items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i> 
+                        <span>Tirar Dúvidas <br> <span class="text-sm font-normal">no WhatsApp</span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <h4 class="text-brand-light-blue font-bold tracking-wider uppercase text-sm mb-2">Vivência</h4>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-brand-blue">Momentos em Campo</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
+                <div class="group overflow-hidden rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="100">
+                    <img src="assets/emjogo1.jpeg" alt="Crianças jogando" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">Trabalho em Equipe</span>
+                    </div>
+                </div>
+                <div class="group overflow-hidden rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="200">
+                    <img src="assets/comemoracao.jpeg" alt="Criança comemorando" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">Alegria e Disciplina</span>
+                    </div>
+                </div>
+                <div class="group overflow-hidden rounded-2xl shadow-lg" data-aos="fade-up" data-aos-delay="300">
+                    <img src="assets/emjogo2.jpeg" alt="Disputa de bola" class="w-full h-72 object-cover transform transition duration-500 group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
+                        <span class="text-white font-bold text-lg">Desenvolvimento Físico</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-brand-dark text-gray-400 py-12 border-t border-white/5">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+                <div class="flex items-center gap-3">
+                    <img src="assets/logo.png" alt="Logo Mais Que a Bola" class="h-10 grayscale opacity-70 hover:grayscale-0 hover:opacity-100 transition">
+                    <span class="text-xl font-bold text-white">Mais Que a Bola</span>
+                </div>
+                
+                <div class="flex gap-6">
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-light-blue hover:text-white transition transform hover:scale-110">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white hover:bg-brand-light-blue hover:text-white transition transform hover:scale-110">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-white/5 text-center text-xs md:text-sm">
+                <p>&copy; 2026 Escolinha Mais Que a Bola. Todos os direitos reservados. Formando cidadãos através do esporte.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button onclick="enviarWhatsApp()" class="fixed bottom-6 right-6 z-50 bg-green-500 text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-[0_4px_20px_0_rgba(34,197,94,0.6)] hover:bg-green-600 transition transform hover:scale-110 animate-bounce md:hidden">
+        <i class="fa-brands fa-whatsapp"></i>
+    </button>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script>
+        // Inicializa a biblioteca de animações
+        AOS.init({
+            once: true, // A animação ocorre apenas uma vez ao rolar
+            offset: 50, // Inicia a animação um pouco antes do elemento aparecer
+        });
+
+        // Lógica do WhatsApp
+        function enviarWhatsApp(planoSelecionado) {
+            const numero = "5567991103600";
+            let mensagem = "";
+
+            if (planoSelecionado) {
+                mensagem = `Olá, vim pelo site e tenho interesse no plano ${planoSelecionado}!`;
+            } else {
+                mensagem = "Olá, vim pelo site e gostaria de saber mais sobre a matrícula na escolinha!";
+            }
+
+            const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
