@@ -59,9 +59,10 @@
             <div class="text-xl md:text-2xl font-extrabold tracking-tight flex items-center gap-3 cursor-pointer">
                 <img src="assets/logo.png" alt="Logo Mais Que a Bola" class="h-10 md:h-12 w-auto drop-shadow-lg transition transform hover:scale-105">
             </div>
-            <div class="hidden lg:flex gap-8 font-semibold text-sm tracking-wide">
+            <div class="hidden lg:flex gap-6 font-semibold text-sm tracking-wide">
                 <a href="#sobre" class="hover:text-brand-yellow transition duration-300">Nossa Metodologia</a>
-                <a href="#modalidades" class="hover:text-brand-yellow transition duration-300">Polos e Horários</a>
+                <a href="#modalidades" class="hover:text-brand-yellow transition duration-300">Horários</a>
+                <a href="#instalacoes" class="hover:text-brand-yellow transition duration-300">Onde Estamos</a>
                 <a href="#planos" class="hover:text-brand-yellow transition duration-300">Planos</a>
             </div>
             <button onclick="enviarWhatsApp()" class="hidden md:block bg-brand-yellow text-brand-dark px-7 py-2.5 rounded-full font-bold hover:bg-yellow-400 transition transform hover:-translate-y-1 shadow-[0_4px_14px_0_rgba(255,215,0,0.39)]">
@@ -273,12 +274,74 @@
                                 </li>
                             </ul>
                         </div>
-                        
-                        <div class="mt-4 bg-yellow-50 p-3 rounded-xl border border-yellow-200 text-center">
-                            <p class="text-xs text-[#8c7600] font-semibold">
-                                <i class="fa-solid fa-circle-info mr-1"></i> Preços exclusivos neste polo. Consulte a seção de Planos.
-                            </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="instalacoes" class="py-24 bg-white border-t border-gray-100">
+        <div class="container mx-auto px-6 max-w-7xl">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h4 class="text-brand-light-blue font-bold tracking-wider uppercase text-sm mb-2">Venha nos visitar</h4>
+                <h2 class="text-4xl md:text-5xl font-extrabold text-brand-blue">Nossas Instalações</h2>
+                <p class="text-lg text-gray-500 mt-4 max-w-2xl mx-auto">Campos de alta qualidade com infraestrutura completa para o conforto e segurança dos pequenos atletas e seus familiares.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-3 md:grid-cols-2 gap-8">
+                
+                <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col h-full" data-aos="fade-up" data-aos-delay="100">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="assets/associacaoengenheiros.jpeg" alt="Associação dos Engenheiros" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            Futebol de Campo
                         </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-brand-blue mb-1">Associação dos Engenheiros</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">
+                            <i class="fa-solid fa-map-pin text-brand-light-blue mr-2"></i> Rua Coronel Porto Carreiro, 816, Bairro Vilas Boas
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Coronel+Porto+Carreiro,+816,+Bairro+Vilas+Boas" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-brand-light-blue text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition shadow-md hover:-translate-y-1 transform">
+                            <i class="fa-solid fa-location-arrow"></i> Como chegar
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col h-full" data-aos="fade-up" data-aos-delay="200">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="assets/sindicatodosbancarios.jpeg" alt="Sindicato dos Bancários" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-light-blue text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            Futsal
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-brand-blue mb-1">Sindicato dos Bancários</h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">
+                            <i class="fa-solid fa-map-pin text-brand-light-blue mr-2"></i> Rua Caldas Aulete, 281, Bairro Coopharadio
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Caldas+Aulete,+281,+Bairro+Coopharadio" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-brand-light-blue text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition shadow-md hover:-translate-y-1 transform">
+                            <i class="fa-solid fa-location-arrow"></i> Como chegar
+                        </a>
+                    </div>
+                </div>
+
+                <div class="bg-gray-50 rounded-3xl overflow-hidden shadow-lg border border-gray-100 group flex flex-col h-full" data-aos="fade-up" data-aos-delay="300">
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="assets/polopiratininga.jpeg" alt="Polo Piratininga" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                        <div class="absolute top-4 left-4 bg-brand-yellow text-brand-dark text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                            Futsal
+                        </div>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="text-xl font-bold text-brand-blue mb-1">Polo Piratininga <span class="text-sm font-normal text-gray-400 block mt-1">(Quadra amigos do Fut)</span></h3>
+                        <p class="text-gray-500 text-sm mb-6 flex-grow">
+                            <i class="fa-solid fa-map-pin text-brand-light-blue mr-2"></i> Rua Anhanguera, 1047
+                        </p>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=Rua+Anhanguera,+1047" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-brand-light-blue text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition shadow-md hover:-translate-y-1 transform">
+                            <i class="fa-solid fa-location-arrow"></i> Como chegar
+                        </a>
                     </div>
                 </div>
 
@@ -382,7 +445,7 @@
                     </h4>
                     <div class="space-y-4 bg-white/5 p-5 rounded-xl border border-white/5">
                         <p class="text-sm text-gray-200">
-                            <span class="font-bold text-brand-light-blue text-lg">Taxa de Matrícula:</span> <span class="text-red-400 line-through text-sm ml-2">De R$119,90</span> <span class="text-brand-yellow font-bold text-xl">por R$ 99,90</span> <br>
+                            <span class="font-bold text-brand-light-blue text-lg">Taxa de Matrícula:</span> <span class="text-red-400 line-through text-sm ml-2">De R$ 150,00</span> <span class="text-brand-yellow font-bold text-xl">por R$ 99,90</span> <br>
                             <span class="text-xs text-gray-400 block mt-1">Regra: No 1º mês paga-se a Matrícula promocional + a Mensalidade do plano escolhido.</span>
                         </p>
                         <hr class="border-white/10">
@@ -467,7 +530,6 @@
             offset: 50,
         });
 
-        // Lógica do WhatsApp com a estratégia de "Condição Especial"
         function enviarWhatsApp(planoSelecionado) {
             const numero = "5567991103600";
             let mensagem = "";
@@ -482,7 +544,7 @@
             window.open(url, '_blank');
         }
 
-        // --- LÓGICA DO CRONÔMETRO ---
+        // Cronômetro
         function startTimer(duration, display) {
             let timer = duration, minutes, seconds;
             let interval = setInterval(function () {
@@ -497,13 +559,11 @@
                 if (--timer < 0) {
                     clearInterval(interval);
                     display.textContent = "00:00";
-                    // Opção: Pode mudar o texto para algo como "Últimos Vagas" quando zerar
                 }
             }, 1000);
         }
 
         window.onload = function () {
-            // Tempo em segundos (15 minutos = 900 segundos)
             let fifteenMinutes = 60 * 15,
                 display = document.querySelector('#countdown');
             startTimer(fifteenMinutes, display);
